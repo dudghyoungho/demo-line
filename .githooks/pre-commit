@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# pre-commit: 이번 커밋에 들어갈 파일 이름·내용에 금지어가 있으면 커밋을 막는다
+set -uo pipefail
+
+# ① 금지어 목록 확인: 없으면 막는다 (목록이 없다고 통과시키면 안 됨)
+LIST="${PORTFOLIO_DENYLIST:-}"
+if [ -z "$LIST" ] || [ ! -s "$LIST" ]; then
+  echo "[pre-commit] 금지어 목록을 찾을 수 없습니다: '$LIST'" >&2
+  echo "  ~/.zshrc의 PORTFOLIO_DENYLIST를 확인하고, 터미널에서 커밋하세요." >&2
+  exit 1
+fi
+
+# ② 패턴 정리: 주석·빈 줄을 뺀 목록을 임시 파일에
+PAT="$(mktemp)"
+trap 'rm -f "$PAT"' EXIT
+grep -vE '^[[:space:]]*(#|$)' "$LIST" > "$PAT"
+if [ ! -s "$PAT" ]; then
+  echo "[pre-commit] 패턴이 0개입니다. 목록 파일을 확인하세요." >&2
+  exit 1
+fi
+
+# ③ 이번 커밋에 들어갈 파일 목록 (삭제된 파일 제외)
+FILES="$(git diff --cached --name-only --diff-filter=ACMR)"
+if [ -z "$FILES" ]; then
+  exit 0          # 검사할 파일이 없음 (예: --allow-empty)
+fi
+
+fail=0
+
+# ④ 파일 이름 검사
+hits="$(printf '%s\n' "$FILES" | grep -iE -f "$PAT")"; rc=$? 
+if [ $rc -eq 0 ]; then
+  echo "[pre-commit] 파일 이름에 금지어: $hits" >&2
+  fail=1
+elif [ $rc -ge 2 ]; then
+  echo "[pre-commit] grep 오류 (패턴 파일 확인)" >&2
+  exit 1
+fi
+
+# ⑤ 파일 내용 검사: 파일마다 '스테이징된 내용'을 검사
+while IFS= read -r f; do
+  hits="$(git show ":$f" | grep -niIE -f "$PAT")"; rc=$?
+  if [ $rc -eq 0 ]; then
+    printf '%s\n' "$hits" | sed "s|^|$f:|" >&2     # 파일명:줄번호:내용 으로 출력
+    fail=1
+  elif [ $rc -ge 2 ]; then
+    echo "[pre-commit] grep 오류: $f" >&2
+    exit 1
+  fi
+done <<< "$FILES"
+
+# ⑥ 판정
+if [ $fail -ne 0 ]; then
+  echo "[pre-commit] 금지어가 발견되어 커밋을 취소합니다." >&2
+  exit 1
+fi
+exit 0

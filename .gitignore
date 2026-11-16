@@ -1,0 +1,25 @@
+# ── 회사 정보 업로드 방지 금지어 리스트 ──
+# 금지어 목록은 저장소 밖(~/private)에 두지만, 실수로 복사해 와도 커밋되지 않게
+*denylist*
+# 비공개 메모·현장용 파일
+private/
+*.local.*
+
+# ── 시험용 임시 파일 ──
+trap.txt
+
+# ── Python (가상 설비·수집기·MES에서 쓸 예정) ──
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.env
+
+# ── CODESYS 작업 중 생기는 임시·백업 파일 ──
+*.bak
+*.~u
+*.opt
+
+# ── macOS·에디터 ──
+.DS_Store
+.vscode/
