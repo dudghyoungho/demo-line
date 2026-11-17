@@ -15,6 +15,6 @@
 
 ## 폴더
 - docs/log: 학습 기록 · docs/tests: 시험표 · scripts, .githooks: 점검 도구
-
+    
 ## 점검 훅 켜기 (새로 클론했을 때)
 git config core.hooksPath .githooks
