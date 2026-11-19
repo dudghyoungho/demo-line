@@ -1,0 +1,46 @@
+name: Sync Notion to Markdown
+
+on:
+  # 매일 한국 시간(KST) 오전 9시 (UTC 00:00) 자동 실행
+  schedule:
+    - cron: "0 0 * * *"
+  # GitHub Actions 탭에서 수동 실행 버튼 활성화
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Convert Notion pages to Markdown
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
+        run: node scripts/sync-notion.js
+
+      - name: Commit and push changes
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add docs/
+          if git diff --staged --quiet; then
+            echo "변경된 노션 문서가 없습니다."
+          else
+            git commit -m "docs: sync notion log ($(date +'%Y-%m-%d'))"
+            git push
+          fi
