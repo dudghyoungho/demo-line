@@ -25,7 +25,7 @@ jobs:
           
 
       - name: Install dependencies
-        run: npm install
+        run: npm install @notionhq/client notion-to-md
 
       - name: Convert Notion pages to Markdown
         env:
