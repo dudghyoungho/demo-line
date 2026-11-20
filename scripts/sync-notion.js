@@ -5,16 +5,13 @@ const { NotionToMarkdown } = require("notion-to-md");
 
 const notion = new Client({ auth: process.env.NOTION_TOKEN });
 const n2m = new NotionToMarkdown({ notionClient: notion });
-const databaseId = process.env.NOTION_DATABASE_ID;
 
-// 저장 폴더 경로 (폴더명이 doc이라면 "docs/log", "docs/images"를 "doc/log", "doc/images"로 수정)
 const logDir = path.join(process.cwd(), "docs/log");
 const imagesDir = path.join(process.cwd(), "docs/images");
 
 let currentFilePrefix = "";
 let imageIndex = 0;
 
-// 본문 이미지를 다운로드해 images 폴더에 저장하고 상대 경로로 변환
 n2m.setCustomTransformer("image", async (block) => {
   const { image, id } = block;
   const imageUrl =
@@ -49,8 +46,32 @@ async function syncNotionToMarkdown() {
   if (!fs.existsSync(logDir)) fs.mkdirSync(logDir, { recursive: true });
   if (!fs.existsSync(imagesDir)) fs.mkdirSync(imagesDir, { recursive: true });
 
+  // 1. 통합 앱(notion_github)에 연결된 실제 데이터베이스 자동 검색
+  const searchRes = await notion.search({
+    filter: { value: "database", property: "object" },
+  });
+
+  console.log(`연결된 데이터베이스 수: ${searchRes.results.length}개`);
+  for (const db of searchRes.results) {
+    const dbTitle = db.title?.[0]?.plain_text || "(제목 없음)";
+    console.log(`- 발견된 DB: "${dbTitle}" | 실제 ID: ${db.id}`);
+  }
+
+  // 이름이 DB_github인 데이터베이스 선택 (없으면 첫 번째 연결된 DB 사용)
+  const targetDb =
+    searchRes.results.find(
+      (db) => db.title?.[0]?.plain_text === "DB_github"
+    ) || searchRes.results[0];
+
+  if (!targetDb) {
+    throw new Error(
+      "연결된 데이터베이스가 0개입니다. DB_github 우측 상단 ··· > Connections에서 notion_github를 연결했는지 확인하세요."
+    );
+  }
+
+  // 2. 찾은 실제 데이터베이스 ID로 페이지 조회
   const response = await notion.databases.query({
-    database_id: databaseId,
+    database_id: targetDb.id,
   });
 
   console.log(`DB에서 조회된 전체 행 수: ${response.results.length}개`);
