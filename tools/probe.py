@@ -1,4 +1,3 @@
-
 import argparse
 from pymodbus.client import ModbusTcpClient
 
