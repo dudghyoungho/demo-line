@@ -25,7 +25,7 @@ grep -vE '^[[:space:]]*(#|$)' "$LIST" > "$PAT"
 
 fail=0
 echo "== 1/3 파일 내용"
-if grep -rniIE -f "$PAT" --exclude-dir=.git "$ROOT"; then fail=1; fi
+if git -C "$ROOT" grep --untracked -niIE -f "$PAT"; then fail=1; fi
 
 echo "== 2/3 파일·폴더 이름"
 if (cd "$ROOT" && find . -path ./.git -prune -o -print | grep -iE -f "$PAT"); then fail=1; fi

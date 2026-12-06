@@ -1,9 +1,10 @@
 import argparse
+import os
 from pymodbus.client import ModbusTcpClient
 
 parser = argparse.ArgumentParser(description="Modbus TCP register probe")
 parser.add_argument(
-        "--host", default=os.environ.get("DEMO_PLC_HOST", "127.0.0.1"),   # ← 변경
+        "--host", default= os.environ.get("DEMO_PLC_HOST", "127.0.0.1"),   # ← 변경
         help="PLC IP 주소 (기본값: 환경 변수 DEMO_PLC_HOST)"
     )
 parser.add_argument("--port", type=int, default=502)
