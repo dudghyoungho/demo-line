@@ -1,0 +1,29 @@
+tag,description,direction,kind,dtype,unit_scale,range,area,protocol_addr,ref_4x,words,writer,reader,scenario,note
+DL_FILL_01_SYS_MAPID,1호기 맵 확인용 고정값,INT,VAR,UINT,1 -,1101..1101,IR,0,30001,1,PLC,COLLECTOR,S1,호기 및 맵 버전 식별
+DL_FILL_01_SYS_HEARTBEAT,1호기 PLC 데이터 갱신 확인값,INT,VAR,UINT,1 -,0..65535,IR,1,30002,1,PLC,COLLECTOR,S1;S2,1초마다 증가 / 65535 이후 0으로 순환
+DL_FILL_01_SENSOR_DETECT,1호기 제품 검출 입력,IN,DI,BOOL,1 -,0..1,IR,2,30003,1,PLC,COLLECTOR,S1;S2,투과형 PNP / Dark ON / 1=차광 / 0=입광 / 입력 COM 0V 가정
+DL_FILL_01_CONV_RUNCMD,1호기 컨베이어 운전 지령,OUT,DO,BOOL,1 -,0..1,IR,3,30004,1,PLC,COLLECTOR,S1;S4,1=운전 지령 / 대응 신호 CONV_RUNFBK
+DL_FILL_01_CONV_RUNFBK,1호기 컨베이어 운전 확인,IN,DI,BOOL,1 -,0..1,IR,4,30005,1,PLC,COLLECTOR,S1;S4,1=구동부 운전 확인 / 실제 벨트 움직임을 보장하지 않음
+DL_FILL_01_VALVE_OPENCMD,1호기 충전 밸브 열림 지령,OUT,DO,BOOL,1 -,0..1,IR,5,30006,1,PLC,COLLECTOR,S1;S4,1=열림 지령 / 대응 신호 VALVE_OPENFBK
+DL_FILL_01_VALVE_OPENFBK,1호기 충전 밸브 열림 확인,IN,DI,BOOL,1 -,0..1,IR,6,30007,1,PLC,COLLECTOR,S1;S4,1=열림 확인 / 0은 완전한 닫힘을 의미하지 않음
+DL_FILL_01_PROD_TOTALCNT,1호기 누적 생산 수량,INT,VAR,UDINT,1 ea,0..4294967295,IR,8,30009,2,PLC,COLLECTOR,S1;S2;S4,유효 차광 후 하강 에지 집계 / 재시작 및 오버플로 처리 필요
+DL_FILL_01_FLOW_PV,1호기 충전 유량 측정값,IN,AI,UINT,0.1 L/min,0.0..30.0,IR,10,30011,1,PLC,COLLECTOR,S1,가상 아날로그 유량 측정값 / 유효 범위와 정상 운전 범위는 별개
+DL_FILL_01_SYS_STATE,1호기 설비 상태 코드,INT,VAR,UINT,1 -,enum:0/1/2/3/4,IR,11,30012,1,PLC,COLLECTOR,S1;S4,0=정지 / 1=대기 / 2=운전 / 3=완료 / 4=고장
+DL_FILL_01_SYS_EPOCH,1호기 PLC 실행 세대,INT,VAR,UDINT,1 -,0..4294967295,IR,12,30013,2,PLC,COLLECTOR,S2,예약-S2 / 재시작 시 증가 / 영속화 방식 미정
+DL_FILL_01_JOB_DONERPT,1호기 작업 완료 보고,INT,VAR,BOOL,1 -,0..1,IR,14,30015,1,PLC,COLLECTOR,S4,예약-S4 / 1=완료 보고 / 유지 및 초기화 조건 미정
+DL_FILL_02_SYS_MAPID,2호기 맵 확인용 고정값,INT,VAR,UINT,1 -,1102..1102,IR,20,30021,1,PLC,COLLECTOR,S1,호기 및 맵 버전 식별
+DL_FILL_02_SYS_HEARTBEAT,2호기 PLC 데이터 갱신 확인값,INT,VAR,UINT,1 -,0..65535,IR,21,30022,1,PLC,COLLECTOR,S1;S2,1초마다 증가 / 65535 이후 0으로 순환
+DL_FILL_02_SENSOR_DETECT,2호기 제품 검출 입력,IN,DI,BOOL,1 -,0..1,IR,22,30023,1,PLC,COLLECTOR,S1;S2,투과형 PNP / Dark ON / 1=차광 / 0=입광 / 입력 COM 0V 가정
+DL_FILL_02_CONV_RUNCMD,2호기 컨베이어 운전 지령,OUT,DO,BOOL,1 -,0..1,IR,23,30024,1,PLC,COLLECTOR,S1;S4,1=운전 지령 / 대응 신호 CONV_RUNFBK
+DL_FILL_02_CONV_RUNFBK,2호기 컨베이어 운전 확인,IN,DI,BOOL,1 -,0..1,IR,24,30025,1,PLC,COLLECTOR,S1;S4,1=구동부 운전 확인 / 실제 벨트 움직임을 보장하지 않음
+DL_FILL_02_VALVE_OPENCMD,2호기 충전 밸브 열림 지령,OUT,DO,BOOL,1 -,0..1,IR,25,30026,1,PLC,COLLECTOR,S1;S4,1=열림 지령 / 대응 신호 VALVE_OPENFBK
+DL_FILL_02_VALVE_OPENFBK,2호기 충전 밸브 열림 확인,IN,DI,BOOL,1 -,0..1,IR,26,30027,1,PLC,COLLECTOR,S1;S4,1=열림 확인 / 0은 완전한 닫힘을 의미하지 않음
+DL_FILL_02_PROD_TOTALCNT,2호기 누적 생산 수량,INT,VAR,UDINT,1 ea,0..4294967295,IR,28,30029,2,PLC,COLLECTOR,S1;S2;S4,유효 차광 후 하강 에지 집계 / 재시작 및 오버플로 처리 필요
+DL_FILL_02_FLOW_PV,2호기 충전 유량 측정값,IN,AI,UINT,0.1 L/min,0.0..30.0,IR,30,30031,1,PLC,COLLECTOR,S1,가상 아날로그 유량 측정값 / 유효 범위와 정상 운전 범위는 별개
+DL_FILL_02_SYS_STATE,2호기 설비 상태 코드,INT,VAR,UINT,1 -,enum:0/1/2/3/4,IR,31,30032,1,PLC,COLLECTOR,S1;S4,0=정지 / 1=대기 / 2=운전 / 3=완료 / 4=고장
+DL_FILL_02_SYS_EPOCH,2호기 PLC 실행 세대,INT,VAR,UDINT,1 -,0..4294967295,IR,32,30033,2,PLC,COLLECTOR,S2,예약-S2 / 재시작 시 증가 / 영속화 방식 미정
+DL_FILL_02_JOB_DONERPT,2호기 작업 완료 보고,INT,VAR,BOOL,1 -,0..1,IR,34,30035,1,PLC,COLLECTOR,S4,예약-S4 / 1=완료 보고 / 유지 및 초기화 조건 미정
+DL_FILL_01_JOB_ID,1호기 작업지시 식별 번호,IN,COMM,UDINT,1 -,0..4294967295,HR,0,40001,2,MES,PLC,S2;S4,예약-S2 / 0=미할당 / 실제 작업 ID는 1 이상
+DL_FILL_01_JOB_RUNPERM,1호기 작업 실행 허가,IN,COMM,BOOL,1 -,0..1,HR,2,40003,1,MES,PLC,S4,예약-S4 / 1=실행 허가 / PLC 자체 인터록을 대체하지 않음
+DL_FILL_02_JOB_ID,2호기 작업지시 식별 번호,IN,COMM,UDINT,1 -,0..4294967295,HR,10,40011,2,MES,PLC,S2;S4,예약-S2 / 0=미할당 / 실제 작업 ID는 1 이상
+DL_FILL_02_JOB_RUNPERM,2호기 작업 실행 허가,IN,COMM,BOOL,1 -,0..1,HR,12,40013,1,MES,PLC,S4,예약-S4 / 1=실행 허가 / PLC 자체 인터록을 대체하지 않음

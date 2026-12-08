@@ -1,7 +1,7 @@
 ---
 title: "DEMO-LINE 신호 목록 설계"
 date: "2026-12-06"
-notion_id: "42ea2441-07ce-80a1-a35d-f1c477f2b1ef"
+"이 문서는 github action으로 업데이트되지 않음"
 last_edited_time: "2026-12-08T11:45:00.000Z"
 ---
 
