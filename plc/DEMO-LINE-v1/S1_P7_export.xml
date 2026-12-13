@@ -1,0 +1,537 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP22 Patch 4" creationDateTime="2026-12-13T18:09:41.2004734" />
+  <contentHeader name="DEMO-LINE-v1.project" modificationDateTime="2026-12-13T17:28:08.3645178">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes>
+      <dataType name="E_FillState">
+        <baseType>
+          <enum>
+            <values>
+              <value name="STOP" value="0" />
+              <value name="PERMIT_WAIT" value="10" />
+              <value name="INFEED" value="20" />
+              <value name="CONV_STOP_WAIT" value="30" />
+              <value name="VALVE_OPEN_WAIT" value="40" />
+              <value name="FILLING" value="50" />
+              <value name="VALVE_CLOSE_WAIT" value="60" />
+              <value name="DISCHARGING" value="70" />
+              <value name="FAULT" value="900" />
+            </values>
+            <baseType>
+              <UINT />
+            </baseType>
+          </enum>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+              <Attribute Name="strict" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>0584d154-3766-44d3-ae68-071ab7bafd78</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+    </dataTypes>
+    <pous>
+      <pou name="FB_FillLine" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="START">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="RUNPERM">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="JOB_ID">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="SENSOR_DETECT">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="CONV_RUNFBK">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="VALVE_OPENFBK">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="RESET">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="CONV_RUNCMD">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="VALVE_OPENCMD">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="SYS_STATE">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="PROD_TOTALCNT">
+              <type>
+                <UDINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="eState">
+              <type>
+                <derived name="E_FillState" />
+              </type>
+              <initialValue>
+                <simpleValue value="E_FillState.STOP" />
+              </initialValue>
+            </variable>
+            <variable name="fbStartEdge">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="ActiveJobId">
+              <type>
+                <UDINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="JobStartCnt">
+              <type>
+                <UDINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="fbDetectTimer">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="fbFillTimer">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="fbSensorFall">
+              <type>
+                <derived name="F_TRIG" />
+              </type>
+            </variable>
+            <variable name="fbConvStartTimeout">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="fbConvStopTimeout">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="fbValveOpenTimeout">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="fbValveCloseTimeout">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="fbInfeedTimeout">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="fbDischargeTimeout">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="fbResetEdge">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="FaultCode">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="LastFaultCode">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+fbStartEdge(CLK := START);
+
+// Sensor detection: 100 ms of confirmed conveyor operation and detection
+fbDetectTimer(
+    IN := (eState = E_FillState.INFEED)
+          AND CONV_RUNFBK
+          AND SENSOR_DETECT,
+    PT := T#100ms
+);
+
+// Filling duration
+fbFillTimer(
+    IN := (eState = E_FillState.FILLING),
+    PT := T#4s
+);
+
+fbSensorFall(CLK := SENSOR_DETECT);
+
+// Device response timeouts
+fbConvStartTimeout(
+    IN := ((eState = E_FillState.INFEED)
+        OR (eState = E_FillState.DISCHARGING))
+        AND NOT CONV_RUNFBK,
+    PT := T#10s
+);
+
+fbConvStopTimeout(
+    IN := (eState = E_FillState.CONV_STOP_WAIT)
+          AND CONV_RUNFBK,
+    PT := T#10s
+);
+
+fbValveOpenTimeout(
+    IN := (eState = E_FillState.VALVE_OPEN_WAIT)
+          AND NOT VALVE_OPENFBK,
+    PT := T#10s
+);
+
+fbValveCloseTimeout(
+    IN := (eState = E_FillState.VALVE_CLOSE_WAIT)
+          AND VALVE_OPENFBK,
+    PT := T#10s
+);
+
+// Process timeouts
+fbInfeedTimeout(
+    IN := (eState = E_FillState.INFEED)
+          AND CONV_RUNFBK,
+    PT := T#30s
+);
+
+fbDischargeTimeout(
+    IN := (eState = E_FillState.DISCHARGING)
+          AND CONV_RUNFBK,
+    PT := T#30s
+);
+
+fbResetEdge(CLK := RESET);
+
+
+// CASE 1: State transition
+CASE eState OF
+
+    E_FillState.STOP:
+        IF fbStartEdge.Q THEN
+            eState := E_FillState.PERMIT_WAIT;
+        END_IF;
+
+    E_FillState.PERMIT_WAIT:
+        IF RUNPERM
+           AND NOT SENSOR_DETECT
+           AND NOT CONV_RUNFBK
+           AND NOT VALVE_OPENFBK THEN
+
+            JobStartCnt := PROD_TOTALCNT;
+            ActiveJobId := JOB_ID;
+            eState := E_FillState.INFEED;
+        END_IF;
+
+    E_FillState.INFEED:
+        IF fbConvStartTimeout.Q THEN
+            FaultCode := 1;
+            eState := E_FillState.FAULT;
+
+        ELSIF fbInfeedTimeout.Q THEN
+            FaultCode := 5;
+            eState := E_FillState.FAULT;
+
+        ELSIF fbDetectTimer.Q THEN
+            eState := E_FillState.CONV_STOP_WAIT;
+        END_IF;
+
+    E_FillState.CONV_STOP_WAIT:
+        IF fbConvStopTimeout.Q THEN
+            FaultCode := 2;
+            eState := E_FillState.FAULT;
+
+        ELSIF NOT CONV_RUNFBK THEN
+            eState := E_FillState.VALVE_OPEN_WAIT;
+        END_IF;
+
+    E_FillState.VALVE_OPEN_WAIT:
+        IF fbValveOpenTimeout.Q THEN
+            FaultCode := 3;
+            eState := E_FillState.FAULT;
+
+        ELSIF VALVE_OPENFBK THEN
+            eState := E_FillState.FILLING;
+        END_IF;
+
+    E_FillState.FILLING:
+        IF fbFillTimer.Q THEN
+            eState := E_FillState.VALVE_CLOSE_WAIT;
+        END_IF;
+
+    E_FillState.VALVE_CLOSE_WAIT:
+        IF fbValveCloseTimeout.Q THEN
+            FaultCode := 4;
+            eState := E_FillState.FAULT;
+
+        ELSIF NOT VALVE_OPENFBK THEN
+            eState := E_FillState.DISCHARGING;
+        END_IF;
+
+    E_FillState.DISCHARGING:
+        IF fbConvStartTimeout.Q THEN
+            FaultCode := 1;
+            eState := E_FillState.FAULT;
+
+        ELSIF fbDischargeTimeout.Q THEN
+            FaultCode := 6;
+            eState := E_FillState.FAULT;
+
+        ELSIF CONV_RUNFBK AND fbSensorFall.Q THEN
+            PROD_TOTALCNT := PROD_TOTALCNT + UDINT#1;
+            eState := E_FillState.INFEED;
+        END_IF;
+
+    E_FillState.FAULT:
+        // RESET = operator confirmation of corrective action
+        IF fbResetEdge.Q
+           AND NOT CONV_RUNFBK
+           AND NOT VALVE_OPENFBK
+           AND NOT RUNPERM THEN
+
+            FaultCode := 0;
+            eState := E_FillState.STOP;
+        END_IF;
+
+END_CASE;
+
+
+// Preserve the most recent fault cause
+IF (eState = E_FillState.FAULT)
+   AND (FaultCode &lt;&gt; 0) THEN
+    LastFaultCode := FaultCode;
+END_IF;
+
+
+// CASE 2: Output allocation with safe defaults
+CONV_RUNCMD := FALSE;
+VALVE_OPENCMD := FALSE;
+SYS_STATE := 4;
+
+CASE eState OF
+
+    E_FillState.STOP:
+        SYS_STATE := 0;
+
+    E_FillState.PERMIT_WAIT:
+        SYS_STATE := 1;
+
+    E_FillState.INFEED:
+        CONV_RUNCMD := TRUE;
+        SYS_STATE := 2;
+
+    E_FillState.CONV_STOP_WAIT:
+        SYS_STATE := 2;
+
+    E_FillState.VALVE_OPEN_WAIT:
+        VALVE_OPENCMD := TRUE;
+        SYS_STATE := 2;
+
+    E_FillState.FILLING:
+        VALVE_OPENCMD := TRUE;
+        SYS_STATE := 2;
+
+    E_FillState.VALVE_CLOSE_WAIT:
+        SYS_STATE := 2;
+
+    E_FillState.DISCHARGING:
+        CONV_RUNCMD := TRUE;
+        SYS_STATE := 2;
+
+    E_FillState.FAULT:
+        SYS_STATE := 4;
+
+END_CASE;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>0ca89a96-2817-4338-b391-423a915a8f13</ObjectId>
+          </data>
+        </addData>
+      </pou>
+      <pou name="PRG_FillTest" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="fbFill01">
+              <type>
+                <derived name="FB_FillLine" />
+              </type>
+            </variable>
+            <variable name="bStart">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="bRunPerm">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="udiJobId">
+              <type>
+                <UDINT />
+              </type>
+              <initialValue>
+                <simpleValue value="1005" />
+              </initialValue>
+            </variable>
+            <variable name="bSensorDetect">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="bConvRunFbk">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="bValveOpenFbk">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="bReset">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">fbFill01(
+    START         := bStart,
+    RUNPERM       := bRunPerm,
+    JOB_ID        := udiJobId,
+    SENSOR_DETECT := bSensorDetect,
+    CONV_RUNFBK   := bConvRunFbk,
+    VALVE_OPENFBK := bValveOpenFbk,
+    RESET         := bReset
+);</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>eec5d349-228e-48c5-8196-7a74926e67d1</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="FB_FillLine" ObjectId="0ca89a96-2817-4338-b391-423a915a8f13" />
+        <Object Name="E_FillState" ObjectId="0584d154-3766-44d3-ae68-071ab7bafd78" />
+        <Object Name="PRG_FillTest" ObjectId="eec5d349-228e-48c5-8196-7a74926e67d1" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
