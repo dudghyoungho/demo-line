@@ -8,7 +8,7 @@ DL_FILL_01_VALVE_OPENCMD,1호기 충전 밸브 열림 지령,OUT,DO,BOOL,1 -,0..
 DL_FILL_01_VALVE_OPENFBK,1호기 충전 밸브 열림 확인,IN,DI,BOOL,1 -,0..1,IR,6,30007,1,PLC,COLLECTOR,S1;S4,1=열림 확인 / 0은 완전한 닫힘을 의미하지 않음
 DL_FILL_01_PROD_TOTALCNT,1호기 누적 생산 수량,INT,VAR,UDINT,1 ea,0..4294967295,IR,8,30009,2,PLC,COLLECTOR,S1;S2;S4,유효 차광 후 하강 에지 집계 / 재시작 및 오버플로 처리 필요
 DL_FILL_01_FLOW_PV,1호기 충전 유량 측정값,IN,AI,UINT,0.1 L/min,0.0..30.0,IR,10,30011,1,PLC,COLLECTOR,S1,가상 아날로그 유량 측정값 / 유효 범위와 정상 운전 범위는 별개
-DL_FILL_01_SYS_STATE,1호기 설비 상태 코드,INT,VAR,UINT,1 -,enum:0/1/2/3/4,IR,11,30012,1,PLC,COLLECTOR,S1;S4,0=정지 / 1=대기 / 2=운전 / 3=완료 / 4=고장
+DL_FILL_01_SYS_STATE,1호기 설비 상태 코드,INT,VAR,UINT,1 -,enum:0/1/2/4,IR,11,30012,1,PLC,COLLECTOR,S1;S4,0=정지 / 1=대기 / 2=운전 / 4=고장
 DL_FILL_01_SYS_EPOCH,1호기 PLC 실행 세대,INT,VAR,UDINT,1 -,0..4294967295,IR,12,30013,2,PLC,COLLECTOR,S2,예약-S2 / 재시작 시 증가 / 영속화 방식 미정
 DL_FILL_01_JOB_DONERPT,1호기 작업 완료 보고,INT,VAR,BOOL,1 -,0..1,IR,14,30015,1,PLC,COLLECTOR,S4,예약-S4 / 1=완료 보고 / 유지 및 초기화 조건 미정
 DL_FILL_02_SYS_MAPID,2호기 맵 확인용 고정값,INT,VAR,UINT,1 -,1102..1102,IR,20,30021,1,PLC,COLLECTOR,S1,호기 및 맵 버전 식별
@@ -20,7 +20,7 @@ DL_FILL_02_VALVE_OPENCMD,2호기 충전 밸브 열림 지령,OUT,DO,BOOL,1 -,0..
 DL_FILL_02_VALVE_OPENFBK,2호기 충전 밸브 열림 확인,IN,DI,BOOL,1 -,0..1,IR,26,30027,1,PLC,COLLECTOR,S1;S4,1=열림 확인 / 0은 완전한 닫힘을 의미하지 않음
 DL_FILL_02_PROD_TOTALCNT,2호기 누적 생산 수량,INT,VAR,UDINT,1 ea,0..4294967295,IR,28,30029,2,PLC,COLLECTOR,S1;S2;S4,유효 차광 후 하강 에지 집계 / 재시작 및 오버플로 처리 필요
 DL_FILL_02_FLOW_PV,2호기 충전 유량 측정값,IN,AI,UINT,0.1 L/min,0.0..30.0,IR,30,30031,1,PLC,COLLECTOR,S1,가상 아날로그 유량 측정값 / 유효 범위와 정상 운전 범위는 별개
-DL_FILL_02_SYS_STATE,2호기 설비 상태 코드,INT,VAR,UINT,1 -,enum:0/1/2/3/4,IR,31,30032,1,PLC,COLLECTOR,S1;S4,0=정지 / 1=대기 / 2=운전 / 3=완료 / 4=고장
+DL_FILL_02_SYS_STATE,2호기 설비 상태 코드,INT,VAR,UINT,1 -,enum:0/1/2/4,IR,31,30032,1,PLC,COLLECTOR,S1;S4,0=정지 / 1=대기 / 2=운전 / 4=고장
 DL_FILL_02_SYS_EPOCH,2호기 PLC 실행 세대,INT,VAR,UDINT,1 -,0..4294967295,IR,32,30033,2,PLC,COLLECTOR,S2,예약-S2 / 재시작 시 증가 / 영속화 방식 미정
 DL_FILL_02_JOB_DONERPT,2호기 작업 완료 보고,INT,VAR,BOOL,1 -,0..1,IR,34,30035,1,PLC,COLLECTOR,S4,예약-S4 / 1=완료 보고 / 유지 및 초기화 조건 미정
 DL_FILL_01_JOB_ID,1호기 작업지시 식별 번호,IN,COMM,UDINT,1 -,0..4294967295,HR,0,40001,2,MES,PLC,S2;S4,예약-S2 / 0=미할당 / 실제 작업 ID는 1 이상
